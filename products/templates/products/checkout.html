@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Checkout</h2>
+
+    {% if cart_items %}
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.price }} Tk</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.item_total }} Tk</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4 class="text-end mt-3">Total Amount: {{ total }} Tk</h4>
+
+        <form method="post" class="text-end mt-3">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Confirm Order</button>
+        </form>
+
+        <a href="{% url 'cart' %}" class="btn btn-primary mt-3">Back to Cart</a>
+    {% else %}
+        <div class="alert alert-info text-center">
+            Your cart is empty!
+        </div>
+        <a href="/" class="btn btn-primary mt-3">Back to Products</a>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

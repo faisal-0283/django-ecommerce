@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">My Cart</h2>
+
+    {% if cart_items %}
+        <!-- Clear Cart Button -->
+        <a href="{% url 'clear_cart' %}" class="btn btn-danger mb-3">Clear Cart</a>
+
+        <!-- Cart Items Loop -->
+        {% for item in cart_items %}
+        <div class="card mb-3 p-3">
+            <div class="row align-items-center">
+                
+                <!-- Product Image -->
+                <div class="col-md-2">
+                    {% if item.image %}
+                        <img src="{{ item.image }}" alt="{{ item.name }}" style="width:100%; height:auto;">
+                    {% else %}
+                        <p>No Image</p>
+                    {% endif %}
+                </div>
+
+                <!-- Product Name & Price -->
+                <div class="col-md-4">
+                    <h5>{{ item.name }}</h5>
+                    <p>Price: {{ item.price }} Tk</p>
+                </div>
+
+                <!-- Quantity Controls -->
+                <div class="col-md-3">
+                    <p>Quantity: 
+                        <a href="{% url 'decrease_qty' item.id %}" class="btn btn-sm btn-danger">−</a>
+                        <span class="mx-2">{{ item.quantity }}</span>
+                        <a href="{% url 'increase_qty' item.id %}" class="btn btn-sm btn-success">+</a>
+                    </p>
+                </div>
+
+                <!-- Total per Item -->
+                <div class="col-md-2">
+                    <p>Total: {{ item.item_total }} Tk</p>
+                </div>
+
+                <!-- Remove Item -->
+                <div class="col-md-1">
+                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-warning btn-sm">Remove</a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Cart Total & Checkout -->
+        <div class="d-flex justify-content-between mt-4">
+            <h4>Total Amount: {{ total }} Tk</h4>
+            <a href="{% url 'checkout' %}" class="btn btn-success">Proceed to Checkout</a>
+        </div>
+
+    {% else %}
+        <!-- Empty Cart Message -->
+        <div class="alert alert-info text-center">
+            Your cart is empty!
+        </div>
+        <div class="text-center mt-3">
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3">Back to Products</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">My Cart</h2>
+
+    {% if cart_items %}
+        <a href="{% url 'clear_cart' %}" class="btn btn-danger mb-3">Clear Cart</a>
+
+        {% for item in cart_items %}
+        <div class="card mb-3 p-3">
+            <div class="row align-items-center">
+                <!-- Product Image -->
+                <div class="col-md-2">
+                    {% if item.image %}
+                        <img src="{{ item.image }}" alt="{{ item.name }}" style="width:100%; height:auto;">
+                    {% else %}
+                        <p>No Image</p>
+                    {% endif %}
+                </div>
+
+                <!-- Product Name & Price -->
+                <div class="col-md-4">
+                    <h5>{{ item.name }}</h5>
+                    <p>Price: {{ item.price }} Tk</p>
+                </div>
+
+                <!-- Quantity Controls -->
+                <div class="col-md-3">
+                    <p>Quantity: 
+                        <a href="{% url 'decrease_qty' item.id %}" class="btn btn-sm btn-danger">−</a>
+                        <span class="mx-2">{{ item.quantity }}</span>
+                        <a href="{% url 'increase_qty' item.id %}" class="btn btn-sm btn-success">+</a>
+                    </p>
+                </div>
+
+                <!-- Total per item -->
+                <div class="col-md-2">
+                    <p>Total: {{ item.item_total }} Tk</p>
+                </div>
+
+                <!-- Remove Item -->
+                <div class="col-md-1">
+                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-warning btn-sm">Remove</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Cart Total & Continue Shopping and Checkout-->
+        <div class="d-flex justify-content-between mt-4">
+            <h4>Total Amount: {{ total }} Tk</h4>
+            {% if cart_items %}
+                 <a href="{% url 'checkout' %}" class="btn btn-success">Proceed to Checkout</a>
+            {% endif %}
+        </div>
+
+
+    {% else %}
+        <div class="alert alert-info text-center">
+            Your cart is empty!
+        </div>
+        <div class="text-center mt-3">
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3">Back to Products</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %} {% endcomment %}
